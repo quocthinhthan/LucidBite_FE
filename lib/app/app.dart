@@ -6,7 +6,7 @@ class FoodIntelligenceApp extends StatelessWidget {
   const FoodIntelligenceApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp.router(
-    title: 'Food Intelligence',
+    title: 'LucidBite',
     debugShowCheckedModeBanner: false,
     theme: AppTheme.light,
     routerConfig: appRouter,
