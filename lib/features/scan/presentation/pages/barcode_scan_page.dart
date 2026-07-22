@@ -13,7 +13,11 @@ class BarcodeScanPage extends ConsumerStatefulWidget {
 }
 
 class _BarcodeScanPageState extends ConsumerState<BarcodeScanPage> {
-  final _scanner = MobileScannerController();
+  final _scanner = MobileScannerController(
+    autoStart: true,
+    facing: CameraFacing.back,
+    torchEnabled: false,
+  );
   bool _isLoading = false;
   String? _error;
 

@@ -24,7 +24,7 @@ abstract final class AppTheme {
             color: AppColors.textPrimary,
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            letterSpacing: -0.2,
+          letterSpacing: 0,
           ),
           iconTheme: IconThemeData(color: AppColors.textPrimary, size: 22),
         ),
@@ -36,19 +36,19 @@ abstract final class AppTheme {
               headlineSmall: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
-                letterSpacing: -0.4,
+                letterSpacing: 0,
                 color: AppColors.textPrimary,
               ),
               titleLarge: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
-                letterSpacing: -0.3,
+                letterSpacing: 0,
                 color: AppColors.textPrimary,
               ),
               titleMedium: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                letterSpacing: -0.1,
+                letterSpacing: 0,
                 color: AppColors.textPrimary,
               ),
               bodyLarge: const TextStyle(
@@ -124,7 +124,7 @@ abstract final class AppTheme {
             textStyle: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
-              letterSpacing: -0.1,
+              letterSpacing: 0,
             ),
           ),
         ),
@@ -170,4 +170,3 @@ abstract final class AppTheme {
         ),
       );
 }
-

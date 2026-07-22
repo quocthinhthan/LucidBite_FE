@@ -20,6 +20,11 @@ final class UnsupportedProductFailure extends AppFailure {
       : super('Chưa tìm thấy sản phẩm theo mã vạch này. Hãy quét nhãn dinh dưỡng để phân tích.');
 }
 
+final class InvalidBarcodeFailure extends AppFailure {
+  const InvalidBarcodeFailure()
+      : super('Mã quét không hợp lệ. Vui lòng quét barcode gồm 8–14 chữ số trên bao bì sản phẩm.');
+}
+
 final class ServerFailure extends AppFailure {
   const ServerFailure() : super('Máy chủ đang gặp sự cố. Vui lòng thử lại sau.');
 }

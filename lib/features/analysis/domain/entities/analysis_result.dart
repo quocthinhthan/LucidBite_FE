@@ -1,10 +1,17 @@
 enum HealthLevel { green, yellow, red, unknown }
 
 class NutritionValue {
-  const NutritionValue({required this.label, required this.value, required this.unit, this.isWarning = false});
+  const NutritionValue({
+    required this.label,
+    required this.value,
+    required this.unit,
+    this.basisType,
+    this.isWarning = false,
+  });
   final String label;
   final num? value;
   final String unit;
+  final String? basisType;
   final bool isWarning;
 }
 
@@ -22,6 +29,28 @@ class AdditiveDetail {
   final String concernLevel;
 }
 
+class IngredientDetail {
+  const IngredientDetail({
+    required this.rawName,
+    this.id,
+    this.canonicalName,
+    this.nameVi,
+    this.eNumber,
+    this.purpose,
+    this.attentionLevel,
+    this.confidence,
+  });
+
+  final String rawName;
+  final String? id;
+  final String? canonicalName;
+  final String? nameVi;
+  final String? eNumber;
+  final String? purpose;
+  final String? attentionLevel;
+  final num? confidence;
+}
+
 class AnalysisResult {
   const AnalysisResult({
     required this.productName,
@@ -37,10 +66,16 @@ class AnalysisResult {
     this.imageUrl,
     this.servingReference,
     this.ingredients,
+    this.ingredientDetails = const [],
     this.additiveDetails = const [],
     this.savedToDatabase = false,
     this.imagePath,
-    this.isMock = false,
+    this.scanSessionId,
+    this.statusLabel,
+    this.confidence,
+    this.findings = const [],
+    this.missingFields = const [],
+    this.disclaimer,
   });
   final String productName;
   final int score;
@@ -55,8 +90,32 @@ class AnalysisResult {
   final String? imageUrl;
   final String? servingReference;
   final String? ingredients;
+  final List<IngredientDetail> ingredientDetails;
   final List<AdditiveDetail> additiveDetails;
   final bool savedToDatabase;
   final String? imagePath;
-  final bool isMock;
+  final String? scanSessionId;
+  final String? statusLabel;
+  final num? confidence;
+  final List<AnalysisFinding> findings;
+  final List<String> missingFields;
+  final String? disclaimer;
+}
+
+class AnalysisFinding {
+  const AnalysisFinding({
+    required this.code,
+    required this.title,
+    required this.severity,
+    required this.type,
+    this.description,
+    this.evidence = const {},
+  });
+
+  final String code;
+  final String title;
+  final String severity;
+  final String type;
+  final String? description;
+  final Map<String, dynamic> evidence;
 }
